@@ -1,50 +1,108 @@
-# Welcome to your Expo app 👋
+# Chilly Bites 🌶️🍔
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Chilly Bites is a modern food ordering mobile application built with React Native (Expo) and a Node.js/Express backend. It features a seamless ordering experience for customers and a comprehensive Point of Sale (POS) system for administrators.
 
-## Get started
+## 🚀 Features
 
-1. Install dependencies
+### Customer App
+- **User Authentication**: Secure signup and login functionality.
+- **Menu Browsing**: Browse a variety of meals with detailed descriptions and images.
+- **Cart Management**: Add items to cart, adjust quantities, and view total cost.
+- **Order Tracking**: Real-time updates on order status.
+- **Profile Management**: Update delivery address and personal details.
 
-   ```bash
-   npm install
-   ```
+### Admin Dashboard (POS)
+- **Role-Based Access**: Specialized dashboard for Super Admins.
+- **Order Management**: View and update order statuses (Pending, Preparing, Ready, Delivered).
+- **Menu Management**: Add, update, and remove menu items dynamically.
+- **POS System**: Create orders directly from the admin interface for walk-in customers.
 
-2. Start the app
+## 🛠️ Tech Stack
 
-   ```bash
-   npx expo start
-   ```
+### Frontend
+- **Framework**: [Expo](https://expo.dev/) (React Native)
+- **Navigation**: Expo Router (File-based routing)
+- **Styling**: React Native StyleSheet & Vector Icons
+- **State Management**: React Context API (`CartContext`, `OrderContext`)
+- **HTTP Client**: Fetch API / Custom API utilities
 
-In the output, you'll find options to open the app in a
+### Backend
+- **Runtime**: Node.js
+- **Framework**: Express.js
+- **Database**: MongoDB (with Mongoose ODM)
+- **Authentication**: JSON Web Tokens (JWT) & Bcrypt
+- **Image Uploads**: Multer
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 📂 Project Structure
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+chilly-bites/
+├── app/                 # Expo Router pages & screens
+│   ├── (tabs)/          # Customer tab navigation
+│   └── admin/           # Admin dashboard screens
+├── backend/             # Node.js Express Server
+│   ├── models/          # Mongoose Database Models
+│   ├── routes/          # API Routes
+│   └── server.js        # Server entry point
+├── components/          # Reusable React components
+├── context/             # Global State (Cart, Auth, Orders)
+└── utils/               # Helper functions & constants
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## ⚡ Installation & Setup
 
-## Learn more
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+- MongoDB Instance (Local or Atlas)
+- Expo Go App (for testing on device)
 
-To learn more about developing your project with Expo, look at the following resources:
+### 1. Clone the Repository
+```bash
+git clone https://github.com/your-username/chilly-bites.git
+cd chilly-bites
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 2. Backend Setup
+Navigate to the backend directory and install dependencies:
+```bash
+cd backend
+npm install
+```
 
-## Join the community
+Create a `.env` file in the `backend` folder with your MongoDB URI and JWT Secret:
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_jwt_secret_key
+PORT=5000
+```
 
-Join our community of developers creating universal apps.
+Start the server:
+```bash
+npm start
+# OR for development with nodemon
+npm run dev
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 3. Frontend Setup
+Navigate back to the root directory and install dependencies:
+```bash
+cd ..
+npm install
+```
+
+Start the Expo development server:
+```bash
+npm start
+```
+Scan the QR code with the Expo Go app on your phone or run on an emulator/simulator.
+
+## 📱 Usage
+- **Customer**: Sign up for an account to start ordering.
+- **Admin**: Log in with admin credentials to access the POS dashboard.
+
+## 🤝 Contributing
+Contributions are welcome! Please fork the repository and submit a pull request.
+
+## 📄 License
+This project is licensed under the ISC License.
